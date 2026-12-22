@@ -5,6 +5,8 @@ import { Conditions, Mentions } from "@/components/project/conditions";
 import { DocumentTimeline } from "@/components/project/document-timeline";
 import { FactSheet, type FieldEvidence } from "@/components/project/fact-sheet";
 import { ProjectLocation } from "@/components/project/location-map";
+import { SatelliteComparison } from "@/components/project/satellite";
+import { loadSatellite } from "@/lib/data/satellite";
 import { Provenance } from "@/components/project/provenance";
 import { ReportError } from "@/components/report-error";
 import { RecordHeader } from "@/components/project/record-header";
@@ -61,6 +63,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
   const [allProjects, splitting, outlines] = await Promise.all([loadProjects(), loadSplittingGroups(), loadMunicipalityOutlines()]);
   const projectsById = new Map(allProjects.map((p) => [p.id, p]));
   if (!record) notFound();
+  const satellite = await loadSatellite(record.project.id, record.documents.map((d) => d.sourceId));
   const details = allDetails.get(record.project.id) ?? [];
   const docById = new Map(record.documents.map((d) => [d.id, d]));
   // Newest document first, as the fact sheet takes each figure from the newest document that states it.
@@ -79,7 +82,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
       <RecordHeader project={record.project} developerKeys={keysByPrintedName(developers)} />
       <div className={styles.resumen}>
         <FactSheet project={record.project} municipalities={here} evidence={evidence} expedientes={expedientes} />
-        <ProjectLocation located={located} places={places} />
+        <ProjectLocation located={located} places={places} hasSatellite={!!satellite} />
       </div>
       <SplittingNote
         groups={splitting.filter((g) => g.projectIds.includes(record.project.id))}
@@ -95,6 +98,7 @@ export default async function ProjectPage({ params }: { params: Promise<Params> 
           so the timeline mark and the Provenance section below agree by construction. */}
       <DocumentTimeline documents={record.documents} statusDocumentId={record.statusDocument?.id ?? null} />
       <Provenance statusDocument={record.statusDocument} latestDocument={record.latestDocument} />
+      {satellite && <SatelliteComparison data={satellite} />}
       <p>
         <Link href="/">Volver al mapa</Link>
       </p>

@@ -21,6 +21,7 @@ dependencies = [
 
 [dependency-groups]
 dev = ["pytest", "ruff"]
+satellite = ["pystac-client", "rasterio"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

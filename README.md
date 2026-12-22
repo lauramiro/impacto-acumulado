@@ -36,6 +36,12 @@ uv run pytest
 
 Configuration is through environment variables; see `pipeline/env.example`. Sources, filters and reference layers are documented in `docs/sources.md`. Extraction accuracy is measured with `uv run python -m impacto eval` (harness and labels in `pipeline/evaluation/`).
 
+## Sentinel-2 pilot
+
+From `pipeline/`, run `uv run --group satellite python -m impacto satellite`. This standalone command needs public HTTPS access on a cold cache, no credentials or database. It replays the approved GeoJSON and pinned acquisition IDs in `reference/`, caches catalogues, land cover, weather and intersecting TIFF blocks in ignored `.cache/satellite/` and writes three JSON files and six WebP composites under `web/public/data/satellite/`. Only the derived files go to the web. The weekly job does not run it.
+
+See the [one-page report](docs/satellite-pilot.md) and [source and selection notes](docs/sources.md#sentinel-2-pilot). To review locally, run the web app and open `/proyecto/1#satelite`, `/proyecto/4#satelite` or `/proyecto/7#satelite`.
+
 ## Web
 
 Next.js app in `web/`, fully static: pages read `web/public/data/` at build time and Vercel rebuilds on every commit to `main`, including the weekly data commit. No database connection from the web.
@@ -57,6 +63,7 @@ Lighthouse 13.5 (mobile, Chrome headless, 2026-09-21): `/` performance 88, acces
 
 Also listed under "Cambios" on `/datos`; add new entries to both.
 
+- 2026-12-22: added a standalone Sentinel-2 pilot for Las Quinientas, Dulcinea and Aljarafe. A section below the documents on their project pages leads with the change in spring NDVI against nearby fields of the same farm use across all complete springs from 2018 to 2026, set against how much that difference already varied before the works. It also shows paired spring images; a two-year comparison with its sensitivity to method, rainfall, temperature and monthly data stay in a closed block. The map and weekly export are unchanged.
 - 2026-10-06: display only, data files unchanged: municipality, developer and `/promotores` figures no longer count projects with no verdict in the bulletin (`desconocido`) as "aprobados o en trámite", the headline's basis; they are given on a row, line or column of their own. Project lists show the peak MW ("13,6 MW pico") when a project has no nominal MW.
 - 2026-10-06: BOE links open the readable page: `url` in `documents.csv`, `document_urls` in `projects.csv`, "Ver en el BOE" and the feed entries pointed at the document XML (`https://www.boe.es/diario_boe/xml.php?id=<id>`, served as `application/xml`); they now point at `https://www.boe.es/diario_boe/txt.php?id=<id>`, the HTML page for the same id. `fetch` stores the summary's `url_html` (or builds it from the identifier) and still reads the text from `url_xml`; migration `db/migrations/008_boe_html_urls.sql` rewrites the BOE rows already in `raw_documents`. Applied in the 2026-10-06 rebuild: 192 `url` values in `documents.csv` and the `document_urls` of 105 projects changed, nothing else; BOJA links are unchanged.
 - 2026-10-06: duplicate projects: after scoring, two groups that share a developer (`impacto.developers` key) and a plant name (`blocking.plant_key`, or one plant of a multi-plant title) join when each is the other's only namesake and nothing tells them apart (a procedure or phase conflict, disjoint municipalities, a line against a plant, wind against solar); `match_reason` reads `namesake`. Ambiguous namesakes stay apart and `review-clusters` lists them under `namesake`. On the rebuild of 2026-10-06 `projects.csv` went from 583 to 581 rows: 675 joined 35 (Rey I to IV) and 61 joined 10 (Lirios Solar PV), and the retired ids redirect. Carmona (41024) fell by 356.4 MW, from 1,945.3 to 1,588.9. Two pairs the rule meets on production data stayed apart and wait in the review queue under `namesake`: 699 with 75 (Saucito) and 698 with 47 (Ronda I to III); decide them with `resolution_overrides`.

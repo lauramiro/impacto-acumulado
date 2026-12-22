@@ -301,8 +301,8 @@ export default async function MethodologyPage() {
         </li>
         <li>
           La capa de sensibilidad del mapa es la zonificación ambiental del Ministerio para energías renovables, clases alta, muy alta y
-          máxima, sobre una malla de 250 m y simplificada para la web. La ubicación de un proyecto dentro de su municipio solo se conoce
-          cuando sus documentos publican coordenadas, y entonces se muestra en su página, no en este mapa.
+          máxima, sobre una malla de 250 m y simplificada para la web. Las coordenadas publicadas en los documentos y las imágenes
+          del piloto por satélite se muestran en las fichas correspondientes.
         </li>
         <li>
           La serie mensual cuenta documentos: anuncios de información pública y resoluciones (declaraciones de impacto, autorizaciones
@@ -372,6 +372,74 @@ export default async function MethodologyPage() {
         </li>
       </ul>
 
+      <h2 id="satelite">Antes y después desde satélite</h2>
+      <p>
+        En <Link href="/proyecto/1#satelite">Las Quinientas</Link>, <Link href="/proyecto/4#satelite">Dulcinea</Link> y{" "}
+        <Link href="/proyecto/7#satelite">Aljarafe</Link> se comprobaron las obras y los paneles en imágenes de distintas fechas.
+        Una resolución favorable por sí sola no acredita la construcción. Se cotejaron los planos del BOE (el plano corregido
+        en Dulcinea) con el mapa de la Agencia Andaluza de la Energía y la ortofoto del PNOA de junio de 2025
+        (© Instituto Geográfico Nacional, CC BY 4.0).
+      </p>
+      <p>
+        Se trazaron a mano los bloques visibles. Pueden incluir caminos interiores y ocupar menos que el recinto declarado.
+        En Aljarafe se dejaron fuera la subestación y el acceso al sur, dos triángulos al noroeste sin paneles confirmados
+        y las plantas vecinas Casilla y Pizana. La consulta a{" "}
+        <a href="https://www.openstreetmap.org/copyright">© colaboradores de OpenStreetMap (ODbL)</a> no dio contornos con nombre.
+      </p>
+      <p>
+        Se usan imágenes Sentinel-2 L2A de <a href="https://earth-search.aws.element84.com/v1">Earth Search</a>.
+        El índice de verdor (NDVI) divide la diferencia entre el infrarrojo cercano y el rojo por su suma.
+        Se aplica la escala de cada banda. Se descartan las escenas cuyos metadatos no dejan claro si el desplazamiento
+        radiométrico ya está descontado, porque restarlo dos veces simularía un cambio de verdor.
+        Se conservan las clases de vegetación y suelo sin vegetación de la máscara SCL. Cada toma debe cubrir al menos
+        el 90 % tanto de la planta como del entorno con píxeles válidos.
+      </p>
+      <p>
+        Se eligen hasta tres fechas por mes en las primaveras comparadas y hasta dos en los demás meses, por orden de
+        menor nubosidad de la escena. En cada píxel de 10 m se calcula la mediana del NDVI del mes y luego la mediana de
+        marzo, abril y mayo. Se exige un mínimo de dos meses válidos y se toma la mediana de los mismos píxeles en ambos años.
+        Las imágenes en color natural usan el mismo encuadre y ajuste de brillo. El JSON de cada ficha indica fechas,
+        identificadores y porcentajes válidos. Los meses sin datos quedan vacíos.
+      </p>
+      <p>
+        Al cambio de la planta se le resta el cambio de una franja entre 500 m y 2 km del contorno. Se excluyen el agua
+        y las zonas construidas según <a href="https://esa-worldcover.org/en/data-access">ESA WorldCover 2021</a>,
+        además de otras instalaciones identificadas a mano. Pueden quedar construcciones recientes. El entorno ayuda
+        a comparar años con lluvias distintas, aunque los cultivos, el riego y las cosechas pueden diferir.
+      </p>
+      <p>
+        Las imágenes comparan la última primavera sin obras con la primera completa tras verse los paneles. Dos años pueden
+        diferir solo por el cultivo o la lluvia, así que el resultado principal usa todas las primaveras de 2018 a 2026 con
+        tomas válidas en marzo, abril y mayo, sin contar las de transición. Se comparan las medianas de antes y después en la
+        planta y en los campos del entorno que tenían su mismo uso agrícola en CORINE 2018 (secano o regadío). También se
+        indica cuánto variaba ya esa diferencia de un año a otro antes de las obras y qué ocurre al quitar cada primavera.
+        Son solo dos o tres primaveras previas por planta, un margen orientativo y no una prueba estadística. Cada ficha
+        detalla cuánto cambia la comparación de dos años al agrupar las tomas de otra forma o quitar el borde.
+      </p>
+      <p>
+        Se repite la comparación entre dos primaveras previas a las obras, solo con los meses disponibles en ambas.
+        En Dulcinea y Aljarafe falta abril de 2021. Una sola comparación previa no basta para saber si ambas zonas
+        habrían evolucionado de la misma manera sin las obras.
+      </p>
+      <h3>Otros factores que pueden influir</h3>
+      <p>
+        Las fichas muestran la lluvia y la temperatura de cada primavera según ERA5, una estimación para una zona de unos
+        25 km. Sirven de contexto y no se descuentan del resultado. No se midieron el riego ni las fechas de siembra,
+        cosecha, siega o pastoreo. Coincidir en secano o regadío no garantiza el mismo cultivo ni el mismo suelo.
+        El BOE describe medidas previstas y no permite saber qué se hizo en cada fecha.
+      </p>
+      <p>
+        Un píxel puede mezclar paneles, sombras, suelo y vegetación. El satélite no ve directamente lo que crece
+        bajo los paneles. Estas comparaciones describen el cambio observado sin determinar su causa.
+        El NDVI no mide biodiversidad, calidad del suelo ni legalidad.
+      </p>
+      <p className="pie">
+        Contiene datos modificados de Copernicus Sentinel 2018–2026. © ESA WorldCover project 2021.
+        Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium.
+        CORINE Land Cover 2018, Copernicus Land Monitoring Service, Agencia Europea de Medio Ambiente.
+        ERA5 (C3S, ECMWF) vía Open-Meteo, CC BY 4.0.
+      </p>
+
       <h2 id="lo-que-no-cubre">Lo que no cubre</h2>
       <ul>
         <li>Los boletines provinciales (BOP) y los proyectos de menos de 50 MW que no pasan por el BOJA.</li>
@@ -381,7 +449,7 @@ export default async function MethodologyPage() {
           conjunta con la autorización ambiental unificada. Un plazo de alegaciones abierto en uno de esos anuncios no aparece en «En
           información pública».
         </li>
-        <li>La geometría de las plantas: la localización es a nivel de municipio. Unos pocos proyectos muestran en su ficha coordenadas publicadas en los documentos; no son el contorno de la planta.</li>
+        <li>Los límites oficiales de las plantas. El mapa agrega por municipio. Unos pocos proyectos muestran en su ficha coordenadas publicadas en los documentos. En tres se ha trazado un contorno aproximado para el análisis por satélite.</li>
         <li data-testid="registro-temprano">
           El registro antes de 2022 es escaso, sobre todo en el BOJA: el backfill reúne{" "}
           <Figure value={formatInt(early.boja)} /> documentos del BOJA y <Figure value={formatInt(early.boe)} /> del BOE de 2019 a

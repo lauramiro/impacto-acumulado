@@ -5,6 +5,7 @@ import importlib
 import sys
 
 COMMANDS = {
+    "satellite": "impacto.satellite.run",
     "migrate": "impacto.db.migrate",
     "fetch": "impacto.fetch.run",
     "extract": "impacto.extract.run",

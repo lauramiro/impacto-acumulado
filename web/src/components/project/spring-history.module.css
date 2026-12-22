@@ -1,0 +1,22 @@
+.history { margin: 2rem 0; }
+.history h4 { margin: 1.25rem 0 0.4rem; }
+.results { margin: 1rem 0 0.4rem; }
+.results caption,
+.calendar caption { text-align: left; font-weight: bold; padding-bottom: 0.4rem; }
+.results th[scope="col"]:not(:first-child) { width: 27%; }
+.results :is(th, td) { vertical-align: bottom; }
+
+.calendar { margin: 1rem 0; }
+.history .calendar :is(th, td) { padding-left: 0.35rem; }
+.history .calendar :is(th, td):first-child { padding-left: 0; }
+.calendar thead th { vertical-align: bottom; }
+.history .calendar thead tr + tr th { text-align: right; padding-left: 0.35rem; }
+.history .calendar .phase th { padding-top: 1rem; text-align: left; font-weight: bold; }
+.history .calendar .gap { font-family: inherit; }
+.rain { display: block; height: 3px; margin-top: 0.2rem; }
+.rain span { display: block; height: 100%; margin-left: auto; background: var(--oficial); }
+
+@media (max-width: 30rem) {
+  .calendar { font-size: 0.75rem; }
+  .history .calendar :is(th, td) { padding-left: 0.2rem; }
+}

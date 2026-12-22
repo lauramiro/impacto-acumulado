@@ -114,7 +114,7 @@ function LocationSvg({ located, places, frame }: { located: Located[]; places: P
  * Where the project is: the coordinates its documents publish, on a map of its municipalities,
  * or, when none publishes any, a link to each municipality in the official viewer.
  */
-export function ProjectLocation({ located, places }: { located: Located[]; places: Place[] }) {
+export function ProjectLocation({ located, places, hasSatellite }: { located: Located[]; places: Place[]; hasSatellite?: boolean }) {
   const placesBox = unionBox(places.map((p) => (p.outline ? boxOfGeometry(p.outline) : null)));
   const pointsBox = boxOf(located.flatMap((l) => l.location.groups.flatMap((g) => g.points.map((p) => [p.lon, p.lat]))));
   if (!pointsBox) {
@@ -123,8 +123,9 @@ export function ProjectLocation({ located, places }: { located: Located[]; place
       <section aria-labelledby="ubicacion" className={styles.section}>
         <h2 id="ubicacion">Ubicación</h2>
         <p>
-          Ningún documento del proyecto publica coordenadas que se hayan podido leer, así que su posición dentro del municipio no se
-          conoce.
+          {hasSatellite ? (
+            <>No se han podido leer coordenadas en los documentos. La <a href="#satelite">comparación por satélite</a> usa un contorno aproximado trazado sobre fotografía aérea.</>
+          ) : "Ningún documento del proyecto publica coordenadas que se hayan podido leer, así que su posición dentro del municipio no se conoce."}
           {linked.length > 0 ? " Los municipios en el visor oficial (SIGPAC, Ministerio de Agricultura):" : null}
         </p>
         {linked.length > 0 ? (

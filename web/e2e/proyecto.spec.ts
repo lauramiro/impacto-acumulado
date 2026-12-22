@@ -172,7 +172,7 @@ function unlocatedProject(): { id: string; municipality: string } {
   const data = path.join(__dirname, "..", "public", "data");
   const details = JSON.parse(readFileSync(path.join(data, "project_details.json"), "utf-8")) as Record<string, { location?: unknown }[]>;
   const rows = parse(readFileSync(path.join(data, "projects.csv"), "utf-8"), { columns: true, skip_empty_lines: true, bom: true }) as Record<string, string>[];
-  const row = rows.find((r) => r["ine_codes"]!.length === 5 && !(details[r["id"]!] ?? []).some((d) => d.location));
+  const row = rows.find((r) => !["1", "4", "7"].includes(r["id"]!) && r["ine_codes"]!.length === 5 && !(details[r["id"]!] ?? []).some((d) => d.location));
   if (!row) throw new Error("every one-municipality project is placed by coordinates");
   return { id: row["id"]!, municipality: row["municipalities"]! };
 }

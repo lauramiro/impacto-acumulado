@@ -147,6 +147,14 @@ export default async function DataPage() {
         recomienda ninguno ni guarda direcciones de correo.
       </p>
       <h2 id="cambios">Cambios</h2>
+      <section aria-labelledby="cambio-2026-12-22" className={styles.columnas}>
+        <h3 id="cambio-2026-12-22"><time dateTime="2026-12-22">22 de diciembre de 2026</time></h3>
+        <ul><li>
+          <Link href="/metodologia#satelite">Piloto con Sentinel-2</Link> en Las Quinientas, Dulcinea y Aljarafe.
+          Cada ficha incluye dos imágenes, el cambio de verdor en la planta y su entorno entre 2018 y 2026 y la serie mensual en JSON.
+          Es un piloto puntual, fuera de la actualización semanal.
+        </li></ul>
+      </section>
       <section aria-labelledby="cambio-2026-10-06" className={styles.columnas}>
         <h3 id="cambio-2026-10-06">
           <time dateTime="2026-10-06">6 de octubre de 2026</time>
