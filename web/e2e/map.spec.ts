@@ -193,8 +193,16 @@ test("at desktop size the filters fold too, so most of the map is in the first s
   await page.goto("/");
   await expect(page.getByRole("button", { name: /^Filtros/ })).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("checkbox", { name: "Eólica", exact: true })).toBeHidden();
+  // The weekly data may have open notices when the committed data has none: try the longest wording too.
+  await page.getByTestId("consultas").evaluate((p) => {
+    const text = [...p.childNodes].find((n) => n.nodeType === Node.TEXT_NODE && /abierto/.test(n.textContent ?? ""));
+    if (!text) throw new Error("no open-notices status");
+    for (const n of [...p.childNodes]) if (n !== text && n.nodeType === Node.TEXT_NODE && /anuncio|hasta/.test(n.textContent ?? "")) n.textContent = "";
+    text.textContent = ": 12 anuncios abiertos, el primero hasta el 28 de septiembre de 2026 ";
+  });
   const map = await page.locator("#mapa svg").first().boundingBox();
-  // Above the map: the intro (four or five lines, depending on its figures),
+  // Above the map: the intro (up to six lines, depending on its figures),
   // the one-line información pública status, the place search, the folded filter row and the basis note.
-  expect(map!.y).toBeLessThan(700);
+  // One more line of intro (27 px) than today's data must not stop the weekly export.
+  expect(map!.y).toBeLessThan(720);
 });

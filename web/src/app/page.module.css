@@ -23,3 +23,9 @@
   font-size: var(--texto-dato);
   margin: 0.6rem 0 0;
 }
+
+/* With open notices this status outgrows the intro column. Use the page width so
+   it stays on one line and the map stays in the first screen. */
+@media (min-width: 75rem) {
+  .consultas { width: max-content; max-width: calc(100vw - 8rem); }
+}
