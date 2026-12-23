@@ -1,14 +1,14 @@
 {
-  "generated_at": "2026-10-06T15:24:40.986837+00:00",
-  "last_document": "2026-10-02",
+  "generated_at": "2026-12-23T12:07:39.044591+00:00",
+  "last_document": "2026-12-23",
   "last_document_by_source": {
-    "boe": "2026-07-31",
-    "boja": "2026-10-02"
+    "boe": "2026-11-02",
+    "boja": "2026-12-23"
   },
   "counts": {
-    "raw_documents": 760,
-    "extractions": 758,
-    "projects": 581,
+    "raw_documents": 774,
+    "extractions": 774,
+    "projects": 591,
     "municipalities": 785,
     "protected_areas": 197
   },
@@ -18,36 +18,36 @@
       "bytes": 63
     },
     "projects.csv": {
-      "rows": 581,
-      "bytes": 162573
+      "rows": 591,
+      "bytes": 165730
     },
     "documents.csv": {
-      "rows": 760,
-      "bytes": 406734
+      "rows": 774,
+      "bytes": 413630
     },
     "developers.json": {
-      "rows": 478,
-      "bytes": 161476
+      "rows": 484,
+      "bytes": 163783
     },
     "project_details.json": {
-      "rows": 581,
-      "bytes": 689816
+      "rows": 591,
+      "bytes": 702386
     },
     "splitting_candidates.json": {
       "rows": 25,
       "bytes": 5394
     },
     "municipality_stats.csv": {
-      "rows": 523,
-      "bytes": 41706
+      "rows": 532,
+      "bytes": 42388
     },
     "province_monthly.csv": {
-      "rows": 286,
-      "bytes": 14884
+      "rows": 295,
+      "bytes": 15335
     },
     "monthly_events.csv": {
-      "rows": 702,
-      "bytes": 33423
+      "rows": 725,
+      "bytes": 34564
     },
     "municipalities.geojson": {
       "rows": 785,
@@ -55,11 +55,11 @@
     },
     "municipalities_map.geojson": {
       "rows": 785,
-      "bytes": 789654
+      "bytes": 789981
     },
     "municipality_stats.json": {
-      "rows": 260,
-      "bytes": 114658
+      "rows": 261,
+      "bytes": 116541
     },
     "protected_areas.geojson": {
       "rows": 197,
@@ -67,11 +67,11 @@
     },
     "protected_area_stats.json": {
       "rows": 197,
-      "bytes": 138412
+      "bytes": 142402
     },
     "province_stats.json": {
       "rows": 9,
-      "bytes": 23513
+      "bytes": 24106
     },
     "municipality_protected_areas.json": {
       "rows": 785,
@@ -79,7 +79,7 @@
     },
     "provinces.geojson": {
       "rows": 8,
-      "bytes": 99960
+      "bytes": 100309
     },
     "sensitivity_ftv.geojson": {
       "rows": 1,
@@ -94,12 +94,12 @@
       "bytes": 2040
     },
     "open_consultations.json": {
-      "rows": 0,
-      "bytes": 128
+      "rows": 3,
+      "bytes": 2418
     }
   },
   "boja_coverage": {
-    "checked": "2026-10-06",
+    "checked": "2026-12-23",
     "from": "2019-01-01",
     "scanned_from": "2019-01-01",
     "timed_out": false,
@@ -110,10 +110,10 @@
       "informacion publica eolico"
     ],
     "complete": true,
-    "total_hits": 10822,
-    "received": 10822,
-    "selected": 579,
-    "stored": 568,
+    "total_hits": 11082,
+    "received": 11082,
+    "selected": 591,
+    "stored": 580,
     "years": {
       "2019": {
         "total_hits": 821,
@@ -158,10 +158,10 @@
         "stored": 87
       },
       "2026": {
-        "total_hits": 825,
-        "received": 825,
-        "selected": 51,
-        "stored": 49
+        "total_hits": 1085,
+        "received": 1085,
+        "selected": 63,
+        "stored": 61
       }
     },
     "missing": [
