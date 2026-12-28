@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-23T12:07:39.044591+00:00",
+  "generated_at": "2026-12-28T15:06:55.977431+00:00",
   "last_document": "2026-12-23",
   "last_document_by_source": {
     "boe": "2026-11-02",
@@ -99,7 +99,7 @@
     }
   },
   "boja_coverage": {
-    "checked": "2026-12-23",
+    "checked": "2026-12-28",
     "from": "2019-01-01",
     "scanned_from": "2019-01-01",
     "timed_out": false,
@@ -110,8 +110,8 @@
       "informacion publica eolico"
     ],
     "complete": true,
-    "total_hits": 11082,
-    "received": 11082,
+    "total_hits": 11085,
+    "received": 11085,
     "selected": 591,
     "stored": 580,
     "years": {
@@ -158,8 +158,8 @@
         "stored": 87
       },
       "2026": {
-        "total_hits": 1085,
-        "received": 1085,
+        "total_hits": 1088,
+        "received": 1088,
         "selected": 63,
         "stored": 61
       }
